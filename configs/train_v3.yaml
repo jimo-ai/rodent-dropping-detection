@@ -1,0 +1,33 @@
+# 학습 설정: rat_droppings2 v3 실험 (v2 하이퍼파라미터 + Negative Sample 데이터셋)
+# 원본: notebooks/mouse_v3.ipynb
+# 결과(Tesla T4): P 0.527 · R 0.497 · mAP@50 0.483 · mAP@50-95 0.237, best epoch 18
+
+experiment:
+  name: v3_1280_tuned
+  project: runs/train
+  seed: 0                        # 원본 노트북은 seed 미지정(Ultralytics 기본값 0)
+
+model:
+  weights: yolov8n.pt
+
+data:
+  yaml: datasets/rat_droppings2-3/data.yaml   # scripts/download_dataset.py --version 3
+
+train:
+  imgsz: 1280
+  batch: 8
+  epochs: 120
+  patience: 25
+  optimizer: AdamW
+  lr0: 0.001
+  lrf: 0.01
+  cos_lr: true
+  box: 8.5
+  cls: 0.5
+  mosaic: 0.5
+  mixup: 0.0
+  scale: 0.3
+  degrees: 10.0
+  device: 0
+  workers: 4
+  plots: true

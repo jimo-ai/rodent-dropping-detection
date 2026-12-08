@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "droppings"
+version = "0.3.0"
+description = "Rodent dropping detection pipeline for a poultry-farm disinfection robot"
+requires-python = ">=3.9"
+dependencies = ["ultralytics>=8.1,<9.0", "pyyaml>=6.0", "numpy>=1.23", "opencv-python>=4.8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

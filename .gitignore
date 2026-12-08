@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# 학습/추론 산출물
+runs/
+datasets/
+weights/*
+!weights/.gitkeep
+*.engine
+*.onnx
+
+# Roboflow API 키 등
+.env

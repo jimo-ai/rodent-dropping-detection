@@ -1,0 +1,40 @@
+# 학습 설정: rat_droppings v2 실험 (초소형 객체 최적화)
+# 사용: python scripts/train.py --config configs/train_v2.yaml
+# 값 덮어쓰기: python scripts/train.py --config configs/train_v2.yaml --set epochs=50 device=0
+
+experiment:
+  name: v2_imgsz1280_box8.5      # runs/<project>/<name> 폴더 이름
+  project: runs/train
+  seed: 42
+
+model:
+  weights: yolov8n.pt            # COCO 사전학습 가중치에서 전이학습
+
+data:
+  yaml: configs/data.yaml        # Roboflow에서 내보낸 data.yaml 경로
+
+train:
+  # 해상도: 640에서는 5~10mm 배설물이 몇 픽셀로 뭉개짐
+  imgsz: 1280
+  batch: 8
+  epochs: 120
+  patience: 25                   # Early Stopping
+
+  # 최적화: 소량 데이터 미세조정 수렴 안정화
+  optimizer: AdamW
+  lr0: 0.001
+  lrf: 0.01
+  cos_lr: true
+
+  # 손실 가중치: 작은 박스는 몇 픽셀 오차로 IoU가 크게 떨어짐
+  box: 8.5                       # 기본 7.5
+
+  # 증강: 4분할 축소로 초소형 객체가 노이즈화되는 것을 방지
+  mosaic: 0.5                    # 기본 1.0
+  mixup: 0.0
+  scale: 0.3                     # 기본 0.5
+  degrees: 10.0                  # 기본 0.0
+
+  device: 0                      # GPU 번호, CPU는 "cpu"
+  workers: 4
+  plots: true

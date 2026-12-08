@@ -1,0 +1,9 @@
+# Roboflow 'rat_droppings2' 내보내기(YOLOv8 포맷) 예시
+# 실제 경로와 클래스 이름은 Roboflow에서 받은 data.yaml로 바꾸세요.
+path: datasets/rat_droppings2
+train: train/images
+val: valid/images
+test: test/images
+
+names:
+  0: rat-droppingss   # Roboflow 프로젝트의 실제 클래스 이름(오타 포함)

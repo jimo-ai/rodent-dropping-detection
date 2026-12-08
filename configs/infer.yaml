@@ -1,0 +1,31 @@
+# 추론 설정
+# 사용: python scripts/inference.py --config configs/infer.yaml --source path/to/images
+
+model:
+  weights: weights/best.pt       # TensorRT 엔진은 weights/best.engine
+
+predict:
+  imgsz: 1280                    # 학습 해상도와 맞춤
+  conf: 0.50                     # 자갈/타이어 트레드 오탐 억제 (0.50~0.55에서 조정)
+  iou: 0.40                      # NMS 임계값: 밀집 배설물의 중복 박스 정리
+  max_det: 300
+  device: 0
+
+postprocess:
+  aspect_ratio:
+    enabled: true
+    min_ratio: 1.4               # 원형 돌멩이 vs 타원형 배설물
+  temporal:
+    enabled: false               # 비디오/카메라 스트림에서만 의미 있음
+    window: 5                    # 최근 N 프레임 중
+    min_hits: 3                  # M 프레임 이상 검출되면 트리거
+
+visualize:
+  save: true
+  labels: false                  # 밀집 객체 라벨 가림(Label Occlusion) 방지
+  conf: false
+  line_width: 1
+
+output:
+  dir: runs/infer
+  save_json: true                # 이미지별 검출 결과 JSON 저장

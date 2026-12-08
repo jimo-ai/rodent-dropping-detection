@@ -1,0 +1,7 @@
+ultralytics>=8.1,<9.0
+pyyaml>=6.0
+numpy>=1.23
+opencv-python>=4.8
+pytest>=7.0
+# Jetson: torch/torchvision은 JetPack 버전에 맞는 NVIDIA 제공 wheel로 따로 설치하세요.
+# TensorRT는 JetPack에 포함되어 있습니다.
